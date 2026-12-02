@@ -261,23 +261,31 @@ function getLocationOptionName(location) {
   );
 }
 
-function getLocationsForCountry(locations, selectedCountry) {
+function getLocationsForCountry(locations, selectedCountry, jobs) {
   if (!selectedCountry || selectedCountry === "All Countries") {
     return locations;
   }
 
-  const acceptedNames = getCountryAliases(selectedCountry);
+  // Get jobs belonging to the selected country
+  const countryJobs = jobs.filter((job) =>
+    matchesSelectedCountry(job, selectedCountry)
+  );
 
+  // Collect cities belonging to that country
+  const allowedCities = new Set(
+    countryJobs
+      .map((job) => getLocationName(job))
+      .filter(Boolean)
+      .map((city) => city.trim().toLowerCase())
+  );
+
+  // Show only cities belonging to the selected country
   return locations.filter((location) => {
-    const locationCountry = normalizeCountryName(
-      getLocationCountryName(location)
-    );
+    const city = getLocationOptionName(location)
+      .trim()
+      .toLowerCase();
 
-    if (!locationCountry) {
-      return false;
-    }
-
-    return acceptedNames.includes(locationCountry);
+    return allowedCities.has(city);
   });
 }
 
@@ -660,8 +668,12 @@ export default function JobSearchHeader() {
   ========================================= */
 
   const filteredLocations = useMemo(() => {
-    return getLocationsForCountry(locations, selectedCountry);
-  }, [locations, selectedCountry]);
+    return getLocationsForCountry(
+      locations,
+      selectedCountry,
+      jobs
+    );
+  }, [locations, selectedCountry, jobs]);
 
   /* =========================================
      FILTER JOBS
@@ -724,7 +736,7 @@ export default function JobSearchHeader() {
 
       return (
         (!searchText || searchableText.includes(searchText)) &&
-        (!searchLocation || jobLocation.includes(searchLocation)) &&
+        (!searchLocation || jobLocation === searchLocation) && 
         matchesSelectedCountry(job, selectedCountry) &&
         matchesText(
           job?.educationName || job?.education?.name,
@@ -829,8 +841,10 @@ export default function JobSearchHeader() {
       job.jobTitle || job.title || job.position
     );
 
+    // Keep the readable job-title slug in the URL, and use the unique
+    // job ID as the reliable identifier when loading the details page.
     router.push(
-      `/jobfinder/${slug || encodeURIComponent(String(job.id))}`
+      `/jobfinder/${slug || 'job'}?id=${encodeURIComponent(String(job.id))}`
     );
   };
 

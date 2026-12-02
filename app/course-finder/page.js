@@ -24,6 +24,7 @@ import {
 } from "../services/api";
 
 import styles from "./CourseFinder.module.css";
+import CourseDetailPage from "./SingleCouse/CourseDetailPage";
 
 /* =========================================================
    HELPERS
@@ -227,6 +228,9 @@ export default function CourseFinder() {
 
   const [showDescription, setShowDescription] =
     useState({});
+
+  // Full-page course detail view stays inside Course Finder.
+  const [selectedCourseDetails, setSelectedCourseDetails] = useState(null);
 
 
   /* =======================================================
@@ -1498,372 +1502,80 @@ const makeSet = (items) =>
 
 
   /* =======================================================
-     COURSE DETAILS
+     COURSE CARD + FULL-PAGE DETAIL VIEW
   ======================================================= */
 
-  const renderCourseDetails = (
-    course,
-    courseKey
-  ) => {
-    const expanded =
-      expandedCourses[courseKey];
+  const formatINR = (value) => {
+    if (value === null || value === undefined || value === "") return "N/A";
+    const amount = Number(value);
+    return Number.isFinite(amount)
+      ? `₹${amount.toLocaleString("en-IN")}`
+      : String(value);
+  };
 
-    const descriptionVisible =
-      showDescription[courseKey];
+  const getFirstValue = (...values) =>
+    values.find((value) => value !== undefined && value !== null && String(value).trim() !== "") ?? "N/A";
 
-    const extraDetails = [
-      [
-        "Academic Requirements",
-        course.academicRequirements,
-      ],
+  const renderCourseDetails = (course, courseKey, college, university) => {
+    const collegeName = getFirstValue(college?.collegeName, college?.name);
+    const courseName = getFirstValue(course?.name, course?.courseName);
+    const tuitionFee = formatINR(getFirstValue(course?.tutionFees, course?.tuitionFees, course?.tuitionFee) === "N/A" ? "" : getFirstValue(course?.tutionFees, course?.tuitionFees, course?.tuitionFee));
+    const applicationFee = formatINR(getFirstValue(course?.applicationFees, course?.applicationFee) === "N/A" ? "" : getFirstValue(course?.applicationFees, course?.applicationFee));
+    const englishRequirement = getFirstValue(course?.englishExamRequirements, course?.englishRequirement, course?.englishRequirements);
+    const duration = getFirstValue(course?.duration);
+    const stream = getFirstValue(course?.streamName, course?.stream?.streamName, course?.stream);
+    const instituteRank = getFirstValue(course?.institute_rank, course?.instituteRank, college?.institute_rank, college?.instituteRank);
 
-      [
-        "English Exam Requirements",
-        course.englishExamRequirements,
-      ],
-
-      [
-        "Exam Score",
-        course.examScore,
-      ],
-
-      [
-        "Additional Requirements",
-        course.additionalRequirements,
-      ],
-
-      [
-        "Scholarship",
-        course.scholarship,
-      ],
-
-      [
-        "Hostel Available",
-        course.hostel,
-      ],
-
-      [
-        "Hostel Fees",
-        course.hostelFees
-          ? `₹${Number(
-              course.hostelFees
-            ).toLocaleString()}`
-          : null,
-      ],
-
-      [
-        "Exam Type",
-        course.examType,
-      ],
+    const details = [
+      ["Course Name", courseName],
+      ["Institute Tuition Fee", tuitionFee],
+      ["Application Fee", applicationFee],
+      ["English Requirement", englishRequirement],
+      ["Duration", duration],
+      ["Stream", stream],
+      ["Institute Rank", instituteRank],
     ];
 
+    const applyUrl = course?.applicationLink || course?.applyLink || course?.websiteLink || college?.applicationLink || college?.websiteLink;
+    const brochureUrl = course?.brochureLink || course?.brochureUrl || course?.downloadBrochure || course?.brochure || college?.brochureLink || college?.brochureUrl;
+
     return (
-      <Card
-        variant="outlined"
-        sx={{
-          height: "100%",
-          display: "flex",
-          flexDirection: "column",
-
-          "&:hover": {
-            borderColor:
-              "primary.main",
-            backgroundColor:
-              "action.hover",
-          },
-
-          transition:
-            "all 0.2s ease-in-out",
-        }}
-      >
-        <CardContent
-          sx={{
-            flexGrow: 1,
-          }}
-        >
-          <Typography
-            variant="subtitle1"
-            fontWeight="bold"
-            gutterBottom
-          >
-            {course.name ||
-              course.courseName ||
-              "Course Name N/A"}
+      <Card variant="outlined" className={styles.collegeCourseCard} key={courseKey}>
+        <CardContent className={styles.collegeCourseCardContent}>
+          <Typography variant="h6" className={styles.collegeCourseTitle}>
+            {collegeName}
           </Typography>
-
-
-          <Box sx={{ mt: 1 }}>
-            <DetailRow
-              label="Stream Name"
-              value={
-                course.streamName ||
-                "N/A"
-              }
-            />
-
-
-            <Box
-              sx={{
-                display: "flex",
-                justifyContent:
-                  "space-between",
-                mb: 0.5,
-                alignItems:
-                  "center",
-              }}
-            >
-              <Box
-                sx={{
-                  display: "flex",
-                  alignItems:
-                    "center",
-                }}
-              >
-                <Typography
-                  variant="body2"
-                  color="text.secondary"
-                >
-                  Description:
-                </Typography>
-
-                <Tooltip
-                  title={
-                    descriptionVisible
-                      ? "Hide description"
-                      : "Show description"
-                  }
-                >
-                  <IconButton
-                    size="small"
-                    onClick={() =>
-                      toggleDescription(
-                        courseKey
-                      )
-                    }
-                    sx={{
-                      p: 0,
-                      ml: 0.5,
-                    }}
-                  >
-                    <InfoOutlinedIcon fontSize="small" />
-                  </IconButton>
-                </Tooltip>
-              </Box>
-            </Box>
-
-
-            {descriptionVisible && (
-              <Box
-                sx={{
-                  mb: 1,
-                  p: 1,
-                  backgroundColor:
-                    "grey.50",
-                  borderRadius: 1,
-                }}
-              >
-                <Typography
-                  variant="body2"
-                  fontWeight="medium"
-                >
-                  {course.description ||
-                    "No description available"}
-                </Typography>
-              </Box>
+          <div className={styles.collegeCourseDetails}>
+            {details.map(([label, value]) => (
+              <div className={styles.collegeCourseDetailRow} key={label}>
+                <span>{label}</span>
+                <strong>{value}</strong>
+              </div>
+            ))}
+          </div>
+          <div className={styles.collegeCourseActions}>
+            {applyUrl ? (
+              <Button onClick={() => window.open(applyUrl, "_blank", "noopener,noreferrer")} variant="contained" size="small">Apply Now</Button>
+            ) : (
+              <Button variant="contained" size="small" disabled>Apply Now</Button>
             )}
-
-
-            <DetailRow
-              label="Duration"
-              value={
-                course.duration ||
-                "N/A"
-              }
-            />
-
-
-            <DetailRow
-              label="Institute Rank"
-              value={
-                course.institute_rank ||
-                course.instituteRank ||
-                "N/A"
-              }
-            />
-
-
-            <DetailRow
-              label="Intake"
-              value={
-                course.intake ||
-                "N/A"
-              }
-            />
-
-
-            <DetailRow
-              label="Tuition Fees"
-              value={
-                course.tutionFees
-                  ? `₹${Number(
-                      course.tutionFees
-                    ).toLocaleString()}`
-                  : "N/A"
-              }
-            />
-
-
-            <DetailRow
-              label="Application Fees"
-              value={
-                course.applicationFees
-                  ? `₹${Number(
-                      course.applicationFees
-                    ).toLocaleString()}`
-                  : "N/A"
-              }
-            />
-
-
-            <Box
-              sx={{
-                display: "flex",
-                justifyContent:
-                  "space-between",
-                mb: 0.5,
-              }}
-            >
-              <Typography
-                variant="body2"
-                color="text.secondary"
-              >
-                Website:
-              </Typography>
-
-              <Typography
-                variant="body2"
-                fontWeight="medium"
-              >
-                {course.websiteLink ? (
-                  <a
-                    href={
-                      course.websiteLink
-                    }
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Visit Website
-                  </a>
-                ) : (
-                  "N/A"
-                )}
-              </Typography>
-            </Box>
-
-
             <Button
+              variant="outlined"
               size="small"
-              onClick={() =>
-                toggleCourseExpansion(
-                  courseKey
-                )
-              }
-              endIcon={
-                expanded ? (
-                  <ExpandLessIcon />
-                ) : (
-                  <ExpandMoreIcon />
-                )
-              }
-              sx={{
-                mt: 1,
-                mb: 1,
-                textTransform:
-                  "none",
-                fontSize:
-                  "0.75rem",
-                color:
-                  "primary.main",
-              }}
+              onClick={() => setSelectedCourseDetails({ course, college, university })}
             >
-              {expanded
-                ? "Show Less"
-                : "View More Details"}
+              View More
             </Button>
-
-
-            {expanded && (
-              <Box
-                sx={{
-                  mt: 1,
-                  pt: 1,
-                  borderTop:
-                    "1px solid #eee",
-                }}
-              >
-                {extraDetails.map(
-                  ([label, value]) => (
-                    <DetailRow
-                      key={label}
-                      label={label}
-                      value={
-                        value || "N/A"
-                      }
-                    />
-                  )
-                )}
-
-
-                <DetailRow
-                  label="Application Link"
-                  value={
-                    course.applicationLink ? (
-                      <a
-                        href={
-                          course.applicationLink
-                        }
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        Apply Now
-                      </a>
-                    ) : (
-                      "N/A"
-                    )
-                  }
-                />
-
-
-                <DetailRow
-                  label="Tuition Fees (INR)"
-                  value={
-                    course.tutionFeesINR
-                      ? `₹${Number(
-                          course.tutionFeesINR
-                        ).toLocaleString()}`
-                      : "N/A"
-                  }
-                />
-
-
-                <DetailRow
-                  label="Total Fees (INR)"
-                  value={
-                    course.feesINR
-                      ? `₹${Number(
-                          course.feesINR
-                        ).toLocaleString()}`
-                      : "N/A"
-                  }
-                />
-              </Box>
+            {brochureUrl ? (
+              <Button onClick={() => window.open(brochureUrl, "_blank", "noopener,noreferrer")} variant="outlined" size="small">Download Brochure</Button>
+            ) : (
+              <Button variant="outlined" size="small" disabled>Download Brochure</Button>
             )}
-          </Box>
+          </div>
         </CardContent>
       </Card>
     );
   };
-
 
   /* =======================================================
      FLATTEN UNIVERSITIES FOR PAGINATION
@@ -1952,6 +1664,17 @@ const makeSet = (items) =>
   /* =======================================================
      RENDER
   ======================================================= */
+
+  if (selectedCourseDetails) {
+    return (
+      <CourseDetailPage
+        course={selectedCourseDetails.course}
+        college={selectedCourseDetails.college}
+        university={selectedCourseDetails.university}
+        onBack={() => setSelectedCourseDetails(null)}
+      />
+    );
+  }
 
   return (
     <Container
@@ -2695,14 +2418,14 @@ const makeSet = (items) =>
                         {country.country || country.countryName}
                       </p>
 
-                      <p className={styles.universityId}>
+                      {/* <p className={styles.universityId}>
                         ID: {university.id} | Courses:{" "}
                         {(university.abroadColleges || []).reduce(
                           (total, college) =>
                             total + (college.abroadCourses || []).length,
                           0
                         )}
-                      </p>
+                      </p> */}
                     </div>
                   </div>
 
@@ -2723,19 +2446,6 @@ const makeSet = (items) =>
                           }
                           key={`${university.id}-college-${collegeIndex}`}
                         >
-
-                          <h4
-                            className={
-                              styles.collegeName
-                            }
-                          >
-                            {
-                              college.collegeName ||
-                              college.name ||
-                              "College"
-                            }
-                          </h4>
-
 
                           {/* COURSES */}
 
@@ -2766,7 +2476,9 @@ const makeSet = (items) =>
                                   >
                                     {renderCourseDetails(
                                       course,
-                                      courseKey
+                                      courseKey,
+                                      college,
+                                      university
                                     )}
                                   </div>
                                 );

@@ -1,479 +1,26 @@
 /* =====================================================
-   2. MAIN COURSE FINDER LAYOUT
+   1. PAGE CONTAINER
 ===================================================== */
 
-.courseFinderContent {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-  box-sizing: border-box;
-}
-
-/* =====================================================
-   4. HORIZONTAL FILTER GRID
-===================================================== */
-
-.horizontalFilters {
-  display: grid;
-  grid-template-columns: minmax(240px, 2fr) repeat(7, minmax(100px, 1fr)) max-content;
-  gap: 5px;
+.courseFinderContainer {
   width: 100%;
   min-width: 0;
-  padding: 5px;
   box-sizing: border-box;
-  border: 1px solid #d9dee7;
-  border-radius: 8px;
-  background: #fff;
-  align-items: start;
-}
-
-.horizontalFilter {
-  width: 100%;
-  min-width: 0;
-  max-width: none;
-  box-sizing: border-box;
-}
-
-/* Keep dropdown text from expanding the grid */
-.horizontalFilters :global(.MuiInputBase-root) {
-  min-width: 0;
-  width: 100%;
-}
-
-.horizontalFilters :global(.MuiSelect-select) {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-/* =====================================================
-   5. MATERIAL UI FILTER STYLING
-===================================================== */
-
-.horizontalFilter :global(.MuiOutlinedInput-root) {
-  width: 100%;
-  height: 36px;
-  min-height: 36px;
-  box-sizing: border-box;
-  font-size: 12px;
-}
-
-/* .horizontalFilter :global(.MuiSelect-select) {
-  min-height: 0;
-  padding: 7px 28px 7px 10px;
-  font-size: 12px;
-  line-height: 20px;
-  box-sizing: border-box;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-} */
-
-.horizontalFilter :global(.MuiOutlinedInput-notchedOutline) {
-  border-color: #cbd1d8;
-}
-
-.horizontalFilter
-  :global(.MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline) {
-  border-color: #2784c7;
-}
-
-.horizontalFilter
-  :global(.MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline) {
-  border-color: #2784c7;
-  border-width: 1px;
-}
-
-.horizontalFilter :global(.MuiInputLabel-root) {
-  font-size: 12px;
-  transform: translate(10px, 9px) scale(1);
-}
-
-.horizontalFilter :global(.MuiInputLabel-root.Mui-focused),
-.horizontalFilter :global(.MuiInputLabel-root.MuiFormLabel-filled) {
-  transform: translate(14px, -7px) scale(0.75);
-}
-
-
-/* =====================================================
-   6. FILTER SEARCH
-===================================================== */
-
-.filterSearch {
-  width: 100%;
-  min-width: 0;
-  max-width: none;
-}
-
-.filterSearch input {
-  box-sizing: border-box;
-}
-
-
-/* =====================================================
-   7. SELECTED FILTERS AND CHIPS
-===================================================== */
-
-.selectedFilters {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding: 7px;
-  border: 1px solid #d6e2f0;
-  border-radius: 10px;
-  background: #fff;
-  margin: 0 0 4px;
-}
-
-.selectedFilterChip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 8px 5px 12px;
-  border: 1px solid #d6e2f0;
-  border-radius: 20px;
-  background: #f0f6ff;
-  color: #234a75;
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 1.4;
-}
-
-.selectedFilterChip button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 20px;
-  height: 20px;
-  padding: 0;
-  border: none;
-  border-radius: 50%;
-  background: transparent;
-  color: #52677d;
-  font-size: 16px;
-  line-height: 1;
-  cursor: pointer;
-  transition: background-color 0.2s, color 0.2s;
-}
-
-.selectedFilterChip button:hover {
-  background: #dbe8f8;
-  color: #173b63;
-}
-
-.clearSelectedFilters {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 6px 13px;
-  border: 1px solid #e4b8b4;
-  border-radius: 7px;
-  background: #fff;
-  color: #b42318;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.2s, border-color 0.2s;
-}
-
-.clearSelectedFilters:hover {
-  border-color: #b42318;
-  background: #fff1f0;
-}
-
-
-/* =====================================================
-   8. RESULTS TOOLBAR
-===================================================== */
-
-.results {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 5px;
-  border: 1px solid #dfe5ec;
-  border-radius: 10px;
-  background: #f5f4f4;
-}
-
-.resultsToolbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 11px;
-  margin: 4px 0 8px;
-  padding: 4px 10px;
-  border: 1px solid #e0e3e8;
-  border-radius: 8px;
-  background: #fff;
-
-  height: auto;
-  min-height: 0;
-  box-sizing: border-box;
-}
-
-.resultsSummary {
-  color: #555e6b;
-  font-size: 11px;
-  line-height: 1.5;
-}
-
-
-
-.resultsSummary strong {
-  color: #344255;
-  font-weight: 600;
-}
-
-.resultsSummary small {
-  display: block;
-  color: #8a919b;
-  font-size: 10px;
-}
-
-.resultsControls {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.resultsControls label {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  color: #858b94;
-  font-size: 10px;
-}
-
-.resultsControls select {
-  min-width: 100px;
-  height: 30px;
-  padding: 4px 7px;
-  border: 1px solid #d8dce2;
-  border-radius: 4px;
-  background: #fff;
-  color: #344255;
-  font-size: 11px;
-}
-
-/* =====================================================
-   9. UNIVERSITY AND COURSE RESULTS
-===================================================== */
-
-/* University outer card */
-.universityCard {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 10px;
-  margin-bottom: 8px;
-  background: #fff;
-  border: 1px solid #e0e0e0;
-  border-radius: 8px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
-}
-
-/* University header */
-.universityHeader {
-  margin: 0;
-  padding: 0 0 8px;
-  border-bottom: 1px solid #eee;
-}
-
-/* University name */
-.universityName {
-  margin: 0 0 2px;
-  color: #1976d2;
-  font-size: 20px;
-  font-weight: 700;
-  line-height: 1.3;
-}
-
-/* Location */
-.universityLocation {
-  margin: 0;
-  color: #666;
-  font-size: 11px;
-  line-height: 1.4;
-}
-
-/* ID and courses */
-.universityId {
-  margin: 0;
-  color: #777;
-  font-size: 11px;
-  line-height: 1.4;
-}
-
-/* University name and location on the same line */
-.universityTitleRow {
-  display: flex;
-  flex-direction: row;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-/* Remove default margins inside the title row */
-.universityTitleRow .universityName,
-.universityTitleRow .universityLocation,
-.universityTitleRow .universityId {
-  display: inline;
-  width: auto;
-  margin: 0;
-}
-
-.courseGrid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  margin-top: 10px;
-}
-
-/* =====================================================
-   10. LOADING STATE
-===================================================== */
-
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-
-/* =====================================================
-   11. MODAL
-===================================================== */
-
-/* =====================================================
-   12. RESPONSIVE DESIGN
-===================================================== */
-
-@media (max-width: 1100px) {
-  .horizontalFilters {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .filterSearch {
-    grid-column: 1 / -1;
-    max-width: none;
-  }
-}
-
-@media (max-width: 1000px) {
-  .courseGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 900px) {
-  .horizontalFilters {
-    gap: 10px;
-  }
-
-  .horizontalFilter {
-    min-width: 0;
-    max-width: none;
-  }
-}
-
-@media (max-width: 760px) {
-  .horizontalFilters {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .filterSearch {
-    flex: 1 1 100%;
-    max-width: none;
-  }
-}
-
-@media (max-width: 700px) {
-  .courseGrid {
-    grid-template-columns: 1fr;
-  }
-
-  .resultsToolbar {
-    align-items: stretch;
-    flex-direction: column;
-  }
-
-  .resultsControls {
-    flex-wrap: wrap;
-  }
-
-  .resultsControls label {
-    flex: 1;
-    min-width: 110px;
-  }
-}
-
-@media (max-width: 600px) {
-  .horizontalFilters {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    padding: 10px;
-  }
-
-  .horizontalFilter {
-    width: 100%;
-    min-width: 0;
-    max-width: 100%;
-  }
-}
-
-@media (max-width: 420px) {
-  .horizontalFilters {
-    grid-template-columns: 1fr;
-  }
-}
-
-
-/* College section */
-.collegeSection {
-  margin: 10px 0 0;
-  padding: 0;
-}
-
-/* College heading */
-.collegeName {
-  margin: 0 0 4px;
-  color: #9c27b0;
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 1.4;
-}
-
-/* Course cards layout */
-.courseGrid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-  margin-top: 6px;
-}
-
-/* Individual course item */
-.courseItem {
-  min-width: 0;
-}
-
-/* Responsive layout */
-@media (max-width: 760px) {
-  .courseGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 480px) {
-  .courseGrid {
-    grid-template-columns: 1fr;
-  }
 }
 
 .courseFinderContent {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
   width: min(1180px, calc(100% - 48px));
+  min-width: 0;
   margin: 12px auto 72px;
-  gap: 8px;
+  box-sizing: border-box;
 }
+
+/* =====================================================
+   2. HERO
+===================================================== */
 
 .hero {
   padding: clamp(18px, 3vw, 15px);
@@ -519,16 +66,15 @@
 }
 
 /* =====================================================
-   FILTER BAR — Search + 5 filters + More Filters
+   3. FILTER BAR
 ===================================================== */
 
 .horizontalFilters {
   display: grid;
   grid-template-columns:
-    minmax(200px, 1.8fr) /* Search */
-    repeat(7, minmax(90px, 1fr)) /* Country through Course */
-    auto; /* More Filters */
-
+    minmax(200px, 1.8fr)
+    repeat(7, minmax(90px, 1fr))
+    auto;
   align-items: center;
   gap: 8px;
   width: 100%;
@@ -541,18 +87,12 @@
   box-sizing: border-box;
 }
 
-.resultsSummary h2 {
-  margin: 0;
-  color: #1c344f;
-  font-size: 18px;
-  font-weight: 700;
-  line-height: 1.35;
-}
-
 .filterSearch {
   grid-column: auto;
   width: 100%;
   min-width: 0;
+  max-width: none;
+  box-sizing: border-box;
 }
 
 .filterSearch > div {
@@ -563,6 +103,7 @@
 }
 
 .filterSearch input {
+  box-sizing: border-box;
   font-size: 12px;
 }
 
@@ -571,9 +112,16 @@
   font-size: 12px;
 }
 
+.dropdownSearchBox {
+  width: 100%;
+  min-width: 0;
+}
+
 .horizontalFilter {
   width: 100%;
   min-width: 0;
+  max-width: none;
+  box-sizing: border-box;
 }
 
 .horizontalFilter :global(.cf-select) {
@@ -642,13 +190,6 @@
   background: #eef7ff;
 }
 
-.filterToggle:focus-visible,
-.clearSelectedFilters:focus-visible,
-.selectedFilterChip button:focus-visible {
-  outline: 3px solid rgba(39, 132, 199, 0.35);
-  outline-offset: 2px;
-}
-
 .filterCount {
   display: inline-flex;
   align-items: center;
@@ -675,40 +216,110 @@
   border-top: 1px solid #e8edf3;
 }
 
+/* =====================================================
+   4. SELECTED FILTER CHIPS
+===================================================== */
+
 .selectedFilters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
   padding: 10px 12px;
-  border-color: #dbe8f5;
+  border: 1px solid #dbe8f5;
   border-radius: 12px;
+  background: #fff;
+  margin: 0 0 4px;
 }
 
-.results {
+.selectedFilterChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px 5px 12px;
+  border: 1px solid #d6e2f0;
+  border-radius: 20px;
+  background: #f0f6ff;
+  color: #234a75;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.selectedFilterChip button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
   padding: 0;
-  border: 0;
+  border: none;
+  border-radius: 50%;
   background: transparent;
+  color: #52677d;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.selectedFilterChip button:hover {
+  background: #dbe8f8;
+  color: #173b63;
+}
+
+.clearSelectedFilters {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 13px;
+  border: 1px solid #e4b8b4;
+  border-radius: 7px;
+  background: #fff;
+  color: #b42318;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.clearSelectedFilters:hover {
+  border-color: #b42318;
+  background: #fff1f0;
+}
+
+.filterToggle:focus-visible,
+.clearSelectedFilters:focus-visible,
+.selectedFilterChip button:focus-visible {
+  outline: 3px solid rgba(39, 132, 199, 0.35);
+  outline-offset: 2px;
 }
 
 /* =====================================================
-   RESULTS TOOLBAR — COMPACT DESKTOP LAYOUT
+   5. RESULTS TOOLBAR
 ===================================================== */
+
+.results {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-sizing: border-box;
+}
 
 .resultsToolbar {
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  justify-content: space-between;
   gap: 12px;
-
+  min-height: 0;
   margin: 0 0 10px;
   padding: 6px 12px;
-
   border: 1px solid #e3eaf2;
   border-radius: 8px;
   background: #fff;
-
   box-sizing: border-box;
-  height: auto;
-  min-height: 0;
-  box-shadow: none;
 }
 
 .resultsSummary {
@@ -716,10 +327,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-
   width: 100%;
   min-width: 0;
-
   color: #68788b;
   font-size: 12px;
   line-height: 1.3;
@@ -770,55 +379,187 @@
   min-width: 100px;
   height: 30px;
   padding: 4px 7px;
-
   border: 1px solid #d7e0e9;
   border-radius: 6px;
   background: #fff;
-
   color: #344255;
   font-size: 11px;
   box-sizing: border-box;
 }
 
+/* =====================================================
+   6. UNIVERSITY AND COLLEGE RESULTS
+===================================================== */
+
 .universityCard {
+  width: 100%;
   margin-bottom: 14px;
   padding: 20px;
-  border-color: #e1e8ef;
+  border: 1px solid #e1e8ef;
   border-radius: 14px;
+  background: #fff;
   box-shadow: 0 5px 20px rgba(29, 58, 89, 0.045);
+  box-sizing: border-box;
 }
 
 .universityHeader {
-  padding-bottom: 14px;
-  border-color: #e9eef3;
+  margin: 0;
+  padding: 0 0 14px;
+  border-bottom: 1px solid #e9eef3;
 }
 
 .universityTitleRow {
+  display: flex;
+  flex-direction: row;
   align-items: center;
+  flex-wrap: wrap;
   gap: 6px 12px;
+}
+
+.universityTitleRow .universityName,
+.universityTitleRow .universityLocation,
+.universityTitleRow .universityId {
+  display: inline;
+  width: auto;
+  margin: 0;
 }
 
 .universityName {
   color: #1d5e95;
+  margin: 0;
   font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
 }
 
 .universityLocation,
 .universityId {
+  margin: 0;
   color: #6b7b8d;
   font-size: 12px;
+  line-height: 1.4;
 }
 
 .collegeSection {
-  margin-top: 16px;
+  margin: 16px 0 0;
+  padding: 0;
 }
 
 .collegeName {
-  margin-bottom: 8px;
+  margin: 0 0 8px;
   color: #31465c;
   font-size: 14px;
   font-weight: 650;
+  line-height: 1.4;
 }
+
+/* =====================================================
+   7. COURSE GRID AND CARDS
+===================================================== */
+
+.courseGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 14px;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.courseItem {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+}
+
+.courseItem > * {
+  width: 100%;
+}
+
+.collegeCourseCard {
+  height: 100%;
+  border: 1px solid #d9e3ef !important;
+  border-radius: 12px !important;
+  background: #fff;
+  box-shadow: 0 3px 12px rgba(23, 59, 99, 0.05);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.collegeCourseCard:hover {
+  border-color: #8ab6e5 !important;
+  box-shadow: 0 8px 22px rgba(23, 80, 140, 0.1);
+}
+
+.collegeCourseCardContent {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 16px !important;
+  box-sizing: border-box;
+}
+
+.collegeCourseTitle {
+  margin: 0 0 12px !important;
+  color: #155b9b;
+  font-size: 17px !important;
+  font-weight: 750 !important;
+  line-height: 1.35 !important;
+}
+
+.collegeCourseDetails {
+  display: grid;
+  gap: 8px;
+  flex: 1;
+}
+
+.collegeCourseDetailRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid #edf1f6;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.collegeCourseDetailRow span {
+  color: #64748b;
+}
+
+.collegeCourseDetailRow strong {
+  color: #172b45;
+  font-weight: 650;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.collegeCourseActions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.collegeCourseActions > :last-child {
+  grid-column: 1 / -1;
+}
+
+.collegeCourseActions a {
+  text-decoration: none;
+}
+
+.collegeCourseActions button {
+  min-height: 36px;
+  font-size: 11px;
+  font-weight: 650;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+/* =====================================================
+   8. EMPTY AND LOADING STATES
+===================================================== */
 
 .loading,
 .noData {
@@ -833,6 +574,7 @@
   background: #fff;
   color: #68788b;
   text-align: center;
+  box-sizing: border-box;
 }
 
 .noData h2 {
@@ -864,26 +606,117 @@
   padding: 12px 0 4px;
 }
 
-
-
 /* =====================================================
-   RESPONSIVE FILTER LAYOUT
+   9. COURSE DETAIL PAGE
 ===================================================== */
 
-/* Medium screens */
+.courseDetailPage {
+  width: min(100%, 1000px);
+  margin: 24px auto 64px;
+  padding: clamp(18px, 3vw, 32px);
+  border: 1px solid #dce5ef;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 8px 30px rgba(20, 55, 90, 0.07);
+  box-sizing: border-box;
+}
+
+.backToResultsButton {
+  margin-bottom: 24px !important;
+  text-transform: none !important;
+}
+
+.courseDetailHeader {
+  padding-bottom: 22px;
+  border-bottom: 1px solid #e6edf5;
+}
+
+.courseDetailHeader h1 {
+  margin: 8px 0;
+  color: #174f86;
+  font-size: clamp(25px, 4vw, 34px);
+  line-height: 1.2;
+}
+
+.courseDetailHeader p {
+  margin: 0;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.courseDetailSection {
+  margin-top: 26px;
+}
+
+.courseDetailSection h2 {
+  margin: 0 0 14px;
+  color: #183b5b;
+  font-size: 19px;
+}
+
+.courseDetailGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.courseDetailField {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid #e5ebf2;
+  border-radius: 9px;
+  background: #f8fafc;
+}
+
+.courseDetailField span {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.courseDetailField strong {
+  color: #1e293b;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.courseDetailActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.courseDetailActions a {
+  text-decoration: none;
+}
+
+/* =====================================================
+   10. RESPONSIVE - LARGE TABLETS
+===================================================== */
+
 @media (max-width: 1200px) {
   .filterToggle {
     justify-self: start;
   }
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1000px) {
   .advancedFilters {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+
+  .courseGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
-/* Tablets and smaller screens */
+/* =====================================================
+   11. RESPONSIVE - TABLETS
+===================================================== */
+
 @media (max-width: 768px) {
   .horizontalFilters {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -904,20 +737,9 @@
   }
 }
 
-/* Mobile */
-@media (max-width: 480px) {
-  .horizontalFilters {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .filterSearch {
-    grid-column: 1 / -1;
-  }
-
-  .advancedFilters {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
+/* =====================================================
+   12. RESPONSIVE - MOBILE
+===================================================== */
 
 @media (max-width: 700px) {
   .courseFinderContent {
@@ -932,10 +754,6 @@
 
   .advancedFilters {
     grid-column: 1 / -1;
-  }
-
-  .advancedFilters {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .filterToggle {
@@ -970,6 +788,35 @@
   .universityCard {
     padding: 16px;
   }
+
+  .courseGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .courseGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .collegeCourseActions {
+    grid-template-columns: 1fr;
+  }
+
+  .collegeCourseActions > :last-child {
+    grid-column: auto;
+  }
+
+  .courseDetailGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .courseDetailPage {
+    margin-top: 12px;
+    padding: 16px;
+  }
 }
 
 @media (max-width: 480px) {
@@ -986,7 +833,12 @@
   }
 
   .horizontalFilters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     padding: 12px;
+  }
+
+  .filterSearch {
+    grid-column: 1 / -1;
   }
 
   .advancedFilters {
@@ -994,6 +846,7 @@
   }
 
   .filterToggle {
+    justify-self: end;
     padding: 0 8px;
     font-size: 11px;
   }

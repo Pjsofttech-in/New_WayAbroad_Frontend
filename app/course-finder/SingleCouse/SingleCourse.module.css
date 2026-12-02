@@ -1,0 +1,52 @@
+.page {
+  width: min(100% - 32px, 1000px);
+  margin: 24px auto 64px;
+  padding: clamp(18px, 3vw, 32px);
+  border: 1px solid #dce5ef;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 8px 30px rgba(20, 55, 90, 0.07);
+  box-sizing: border-box;
+}
+
+.backButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 24px;
+  padding: 9px 13px;
+  border: 1px solid #cbd8e6;
+  border-radius: 7px;
+  background: #fff;
+  color: #245f96;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.backButton:hover { background: #f2f7fc; border-color: #8ab6e5; }
+
+.header { padding-bottom: 22px; border-bottom: 1px solid #e6edf5; }
+.eyebrow { color: #2778b7; font-size: 10px; font-weight: 750; letter-spacing: 1.2px; }
+.header h1 { margin: 8px 0; color: #174f86; font-size: clamp(25px, 4vw, 34px); line-height: 1.2; }
+.header p { margin: 0; color: #64748b; font-size: 14px; line-height: 1.5; }
+.section { margin-top: 26px; }
+.section h2 { margin: 0 0 14px; color: #183b5b; font-size: 19px; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 13px; border: 1px solid #e5ebf2; border-radius: 9px; background: #f8fafc; }
+.fieldLabel { color: #64748b; font-size: 12px; line-height: 1.4; }
+.fieldValue { color: #1e293b; font-size: 14px; font-weight: 650; line-height: 1.5; overflow-wrap: anywhere; white-space: pre-wrap; }
+.fieldValueLink { color: #1769aa; font-size: 14px; font-weight: 650; line-height: 1.5; overflow-wrap: anywhere; text-decoration: underline; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.primaryAction, .secondaryAction, .disabledAction { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 16px; border: 1px solid #1769aa; border-radius: 7px; font-size: 13px; font-weight: 650; text-decoration: none; }
+.primaryAction { background: #1769aa; color: #fff; }
+.secondaryAction { background: #fff; color: #1769aa; }
+.disabledAction { border-color: #d7dee7; background: #f3f5f7; color: #7b8794; }
+
+@media (max-width: 600px) {
+  .page { margin-top: 12px; padding: 16px; }
+  .grid { grid-template-columns: 1fr; }
+  .actions { flex-direction: column; }
+  .actions > * { width: 100%; box-sizing: border-box; }
+}

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useParams, useRouter } from "next/navigation";
+import { useParams, useRouter, useSearchParams } from "next/navigation";
 
 import styles from "../jobfinder.module.css";
 
@@ -35,6 +35,8 @@ function unwrapResponse(response) {
 export default function JobDetailsPage() {
   const params = useParams();
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const queryJobId = searchParams.get("id");
 
   const jobSlug = Array.isArray(params.slug)
     ? params.slug[0]
@@ -53,27 +55,45 @@ export default function JobDetailsPage() {
         setLoading(true);
         setError("");
 
+        // Load the job list for related jobs and legacy slug-only URLs.
+        const jobsResponse = await getAllJobs().catch(() => []);
+        const jobsData =
+          jobsResponse?.data?.data ??
+          jobsResponse?.data?.jobs ??
+          jobsResponse?.data?.content ??
+          jobsResponse?.data?.items ??
+          jobsResponse?.data ??
+          jobsResponse?.jobs ??
+          jobsResponse?.items ??
+          jobsResponse;
+        const jobsList = Array.isArray(jobsData) ? jobsData : [];
+
+        // New links carry ?id=<unique job ID>. Numeric path IDs are also
+        // supported for compatibility with previously shared ID URLs.
         const isLegacyId = /^\d+$/.test(String(jobSlug));
-        const jobsPromise = getAllJobs().catch(() => []);
-        const [jobResponse, jobsResponse] = await Promise.all([
-          isLegacyId
-            ? getJobById(jobSlug)
-            : jobsPromise.then((jobs) => {
-                const matchingJob = jobs.find(
-                  (item) =>
-                    createJobSlug(
-                      item?.jobTitle || item?.title || item?.position
-                    ) === jobSlug
-                );
+        const requestedJobId = queryJobId || (isLegacyId ? jobSlug : "");
 
-                if (!matchingJob?.id) {
-                  throw new Error("Job details were not found.");
-                }
+        let jobResponse;
 
-                return getJobById(matchingJob.id);
-              }),
-          jobsPromise,
-        ]);
+        if (requestedJobId) {
+          jobResponse = await getJobById(requestedJobId);
+        } else {
+          // Backward compatibility for existing slug-only URLs. If multiple
+          // jobs share a title, only links containing ?id= can identify one
+          // unambiguously.
+          const matchingJob = jobsList.find(
+            (item) =>
+              createJobSlug(
+                item?.jobTitle || item?.title || item?.position
+              ) === jobSlug
+          );
+
+          if (matchingJob?.id == null) {
+            throw new Error("Job details were not found.");
+          }
+
+          jobResponse = await getJobById(matchingJob.id);
+        }
 
         const jobData = unwrapResponse(jobResponse);
 
@@ -81,30 +101,17 @@ export default function JobDetailsPage() {
           throw new Error("Job details were not found.");
         }
 
-        const jobsData =
-          jobsResponse?.data ??
-          jobsResponse?.jobs ??
-          jobsResponse;
-
         if (!cancelled) {
           setJob(jobData);
 
-          const canonicalSlug = createJobSlug(
-            jobData.jobTitle || jobData.title || jobData.position
-          );
-          if (isLegacyId && canonicalSlug) {
-            router.replace(`/jobfinder/${canonicalSlug}`);
-          }
-
-          const list = Array.isArray(jobsData) ? jobsData : [];
-
+          // Keep the readable slug and query ID in the address bar.
+          // Do not redirect to a numeric URL or remove the query parameter.
           setRelatedJobs(
-            list
+            jobsList
               .filter(
                 (item) =>
                   item &&
-                  String(item.id) !==
-                    String(jobData.id ?? jobSlug) &&
+                  String(item.id) !== String(jobData.id) &&
                   item.active !== false
               )
               .slice(0, 4)
@@ -114,9 +121,7 @@ export default function JobDetailsPage() {
         console.error("Job details API failed:", err);
 
         if (!cancelled) {
-          setError(
-            err.message || "Unable to load job details."
-          );
+          setError(err.message || "Unable to load job details.");
         }
       } finally {
         if (!cancelled) {
@@ -135,7 +140,7 @@ export default function JobDetailsPage() {
     return () => {
       cancelled = true;
     };
-  }, [jobSlug, router]);
+  }, [jobSlug, queryJobId]);
 
   // Get value from string, number, or object
   const getNamedValue = (value, fields) => {
@@ -634,8 +639,8 @@ export default function JobDetailsPage() {
                               relatedJob.jobTitle ||
                                 relatedJob.title ||
                                 relatedJob.position
-                            ) || encodeURIComponent(String(relatedJob.id))
-                          }`
+                            ) || "job"
+                          }?id=${encodeURIComponent(String(relatedJob.id))}`
                         )
                       }
                     >
