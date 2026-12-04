@@ -19,6 +19,7 @@ import {
 export default function LoginModal({
   onClose,
   initialMode = "login",
+  redirectTo = null,
 }) {
   const router = useRouter();
   const { login } = useAuth();
@@ -182,8 +183,12 @@ export default function LoginModal({
         onClose();
       }
 
-      // Redirect to student dashboard
-      router.push("/student/dashboard");
+      // Return users to the protected job or plans page when login was opened from Job Finder.
+      const safeRedirect =
+        typeof redirectTo === "string" && redirectTo.startsWith("/") && !redirectTo.startsWith("//")
+          ? redirectTo
+          : "/student/dashboard";
+      router.push(safeRedirect);
 
     } catch (err) {
       const loginError =
@@ -525,16 +530,16 @@ export default function LoginModal({
                   Job
                 </option>
 
-                <option value="Education">
-                  Education
-                </option>
-
                 <option value="Nursing Job">
                   Nursing Job
                 </option>
 
-                <option value="Scholarship">
-                  Scholarship 
+                <option value="Scholarship ">
+                  Scholarship
+                </option>
+
+                <option value="Other">
+                  Other
                 </option>
               </select>
 

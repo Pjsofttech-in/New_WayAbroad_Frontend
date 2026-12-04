@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -19,6 +20,7 @@ export default function ContactPage() {
     name: "",
     email: "",
     phone: "",
+    visitPurpose: "",
     continentId: "",
     courseId: "",
     agree: false,
@@ -118,6 +120,8 @@ export default function ContactPage() {
 
         phoneNumber: form.phone,
 
+        visitPurpose: form.visitPurpose,
+
         continentId: Number(
           form.continentId
         ),
@@ -145,6 +149,7 @@ export default function ContactPage() {
         name: "",
         email: "",
         phone: "",
+        visitPurpose: "",
         continentId: "",
         courseId: "",
         agree: false,
@@ -196,7 +201,6 @@ export default function ContactPage() {
             your complete study-abroad journey.
           </p>
 
-
           {/* =================================================
               OFFICE ADDRESS
           ================================================= */}
@@ -225,7 +229,6 @@ export default function ContactPage() {
 
           </div>
 
-
           {/* =================================================
               CONTACT DETAILS
           ================================================= */}
@@ -235,7 +238,6 @@ export default function ContactPage() {
             <h2>
               CONTACT OUR EXPERTS
             </h2>
-
 
             {/* EMAIL */}
 
@@ -260,7 +262,6 @@ export default function ContactPage() {
 
             </a>
 
-
             {/* PHONE NUMBERS */}
 
             <div className={styles.phoneList}>
@@ -282,7 +283,6 @@ export default function ContactPage() {
                 </span>
               </a>
 
-
               <a
                 href="tel:+917350729801"
                 className={styles.phoneItem}
@@ -299,7 +299,6 @@ export default function ContactPage() {
                   +91 7350729801
                 </span>
               </a>
-
 
               <a
                 href="tel:+919371610111"
@@ -318,7 +317,6 @@ export default function ContactPage() {
                 </span>
               </a>
 
-
               <a
                 href="tel:+919011758101"
                 className={styles.phoneItem}
@@ -335,7 +333,6 @@ export default function ContactPage() {
                   +91 9011758101
                 </span>
               </a>
-
 
               <a
                 href="tel:+919923570901"
@@ -358,7 +355,6 @@ export default function ContactPage() {
 
           </div>
 
-
           {/* Bottom message */}
 
           <div className={styles.trustMessage}>
@@ -371,7 +367,6 @@ export default function ContactPage() {
 
         </div>
       </section>
-
 
       {/* =====================================================
           RIGHT SIDE - FORM
@@ -397,7 +392,6 @@ export default function ContactPage() {
 
         </div>
 
-
         <form onSubmit={handleSubmit}>
 
           {/* NAME */}
@@ -410,7 +404,6 @@ export default function ContactPage() {
             required
           />
 
-
           {/* EMAIL */}
 
           <input
@@ -421,7 +414,6 @@ export default function ContactPage() {
             onChange={handleChange}
             required
           />
-
 
           {/* PHONE */}
 
@@ -434,6 +426,34 @@ export default function ContactPage() {
             required
           />
 
+          {/* VISIT PURPOSE */}
+
+          <select
+            name="visitPurpose"
+            value={form.visitPurpose}
+            onChange={handleChange}
+            required
+          >
+            <option value="" disabled>
+              Select Visit Purpose*
+            </option>
+
+            <option value="Job">
+              Job
+            </option>
+
+            <option value="Nursing Job">
+              Nursing Job
+            </option>
+
+            <option value="Scholarship">
+              Scholarship
+            </option>
+
+            <option value="Other">
+              Other
+            </option>
+          </select>
 
           {/* CONTINENT */}
 
@@ -462,7 +482,6 @@ export default function ContactPage() {
             )}
           </select>
 
-
           {/* COURSE */}
 
           <select
@@ -490,7 +509,6 @@ export default function ContactPage() {
             )}
           </select>
 
-
           {/* TERMS */}
 
           <label
@@ -515,7 +533,6 @@ export default function ContactPage() {
             </span>
           </label>
 
-
           {/* SUBMIT */}
 
           <button
@@ -527,7 +544,6 @@ export default function ContactPage() {
               : "Register for Seminar"}
           </button>
 
-
           {/* SUCCESS MESSAGE */}
 
           {message && (
@@ -535,7 +551,6 @@ export default function ContactPage() {
               {message}
             </p>
           )}
-
 
           {/* ERROR MESSAGE */}
 

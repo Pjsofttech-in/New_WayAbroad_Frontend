@@ -16,6 +16,7 @@ export default function ConsultationForm() {
     name: "",
     email: "",
     phone: "",
+    visitPurpose: "",
     continentId: "",
     courseId: "",
   });
@@ -26,10 +27,7 @@ export default function ConsultationForm() {
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
 
-  /* =====================================================
-     FETCH CONTINENTS AND COURSES
-  ===================================================== */
-
+  // FETCH CONTINENTS AND COURSES
   useEffect(() => {
     const loadData = async () => {
       try {
@@ -40,9 +38,6 @@ export default function ConsultationForm() {
           getAllContinents(),
           getAllCourseNames(),
         ]);
-
-        console.log("Continents API response:", continentsData);
-        console.log("Courses API response:", coursesData);
 
         setContinents(
           Array.isArray(continentsData) ? continentsData : []
@@ -55,8 +50,7 @@ export default function ConsultationForm() {
         console.error("Failed to load dropdown data:", err);
 
         setError(
-          err.message ||
-            "Unable to load courses and continents."
+          err.message || "Unable to load courses and continents."
         );
 
         setContinents([]);
@@ -69,10 +63,7 @@ export default function ConsultationForm() {
     loadData();
   }, []);
 
-  /* =====================================================
-     HANDLE INPUT CHANGE
-  ===================================================== */
-
+  // HANDLE INPUT CHANGE
   const handleChange = (e) => {
     const { name, value } = e.target;
 
@@ -82,10 +73,7 @@ export default function ConsultationForm() {
     }));
   };
 
-  /* =====================================================
-     SUBMIT FORM
-  ===================================================== */
-
+  // SUBMIT FORM
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -100,6 +88,8 @@ export default function ConsultationForm() {
         name: form.name,
         email: form.email,
         phoneNumber: form.phone,
+
+        visitPurpose: form.visitPurpose,
 
         continentId: Number(form.continentId),
         courseId: Number(form.courseId),
@@ -119,6 +109,7 @@ export default function ConsultationForm() {
         name: "",
         email: "",
         phone: "",
+        visitPurpose: "",
         continentId: "",
         courseId: "",
       });
@@ -126,22 +117,16 @@ export default function ConsultationForm() {
       console.error("Consultation Error:", err);
 
       setError(
-        err.message ||
-          "Something went wrong. Please try again."
+        err.message || "Something went wrong. Please try again."
       );
     } finally {
       setLoading(false);
     }
   };
 
-  /* =====================================================
-     UI
-  ===================================================== */
-
   return (
     <form onSubmit={handleSubmit}>
       {/* NAME */}
-
       <div>
         <label>Full Name</label>
 
@@ -156,7 +141,6 @@ export default function ConsultationForm() {
       </div>
 
       {/* EMAIL */}
-
       <div>
         <label>Email Address</label>
 
@@ -171,7 +155,6 @@ export default function ConsultationForm() {
       </div>
 
       {/* PHONE */}
-
       <div>
         <label>Phone Number</label>
 
@@ -185,8 +168,28 @@ export default function ConsultationForm() {
         />
       </div>
 
-      {/* CONTINENT */}
+      {/* VISIT PURPOSE */}
+      <div>
+        <label>Visit Purpose</label>
 
+        <select
+          name="visitPurpose"
+          value={form.visitPurpose}
+          onChange={handleChange}
+          required
+        >
+          <option value="" disabled>
+            Select Visit Purpose*
+          </option>
+
+          <option value="Job">Job</option>
+          <option value="Nursing Job">Nursing Job</option>
+          <option value="Scholarship">Scholarship</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      {/* CONTINENT */}
       <div>
         <label>Preferred Continent</label>
 
@@ -204,10 +207,7 @@ export default function ConsultationForm() {
           </option>
 
           {continents.map((continent) => (
-            <option
-              key={continent.id}
-              value={continent.id}
-            >
+            <option key={continent.id} value={continent.id}>
               {continent.continentname}
             </option>
           ))}
@@ -215,7 +215,6 @@ export default function ConsultationForm() {
       </div>
 
       {/* COURSE */}
-
       <div>
         <label>Preferred Course</label>
 
@@ -227,16 +226,11 @@ export default function ConsultationForm() {
           disabled={dataLoading}
         >
           <option value="" disabled>
-            {dataLoading
-              ? "Loading Courses..."
-              : "Select Course"}
+            {dataLoading ? "Loading Courses..." : "Select Course"}
           </option>
 
           {courses.map((course) => (
-            <option
-              key={course.id}
-              value={course.id}
-            >
+            <option key={course.id} value={course.id}>
               {course.courseName}
             </option>
           ))}
@@ -244,7 +238,6 @@ export default function ConsultationForm() {
       </div>
 
       {/* ERROR */}
-
       {error && (
         <p className="text-red-600">
           {error}
@@ -252,7 +245,6 @@ export default function ConsultationForm() {
       )}
 
       {/* SUCCESS */}
-
       {message && (
         <p className="text-green-600">
           {message}
@@ -260,14 +252,11 @@ export default function ConsultationForm() {
       )}
 
       {/* SUBMIT */}
-
       <button
         type="submit"
         disabled={loading || dataLoading}
       >
-        {loading
-          ? "Submitting..."
-          : "Book Free Consultation"}
+        {loading ? "Submitting..." : "Book Free Consultation"}
       </button>
     </form>
   );

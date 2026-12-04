@@ -19,6 +19,7 @@ export default function CounsellingPage() {
     name: "",
     email: "",
     phone: "",
+    visitPurpose: "",
     continentId: "",
     courseId: "",
     agree: false,
@@ -37,17 +38,18 @@ export default function CounsellingPage() {
           getAllCourseNames(),
         ]);
 
-        setContinents(continentsData || []);
-        setCourses(coursesData || []);
-      } catch (err) {
-        console.error(
-          "Failed to load dropdown data:",
-          err
+        setContinents(
+          Array.isArray(continentsData) ? continentsData : []
         );
 
+        setCourses(
+          Array.isArray(coursesData) ? coursesData : []
+        );
+      } catch (err) {
+        console.error("Failed to load dropdown data:", err);
+
         setError(
-          err.message ||
-            "Failed to load continents and courses."
+          err.message || "Failed to load continents and courses."
         );
       }
     };
@@ -57,19 +59,11 @@ export default function CounsellingPage() {
 
   // HANDLE INPUT CHANGES
   const handleChange = (e) => {
-    const {
-      name,
-      value,
-      type,
-      checked,
-    } = e.target;
+    const { name, value, type, checked } = e.target;
 
     setForm((prev) => ({
       ...prev,
-      [name]:
-        type === "checkbox"
-          ? checked
-          : value,
+      [name]: type === "checkbox" ? checked : value,
     }));
   };
 
@@ -77,20 +71,23 @@ export default function CounsellingPage() {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
+    if (!form.visitPurpose) {
+      setError("Please select your visit purpose.");
+      return;
+    }
+
     if (!form.agree) {
-      alert(
-        "Please agree to terms & privacy policy."
-      );
+      setError("Please agree to terms & privacy policy.");
       return;
     }
 
     if (!form.continentId) {
-      alert("Please select a continent.");
+      setError("Please select a continent.");
       return;
     }
 
     if (!form.courseId) {
-      alert("Please select a course.");
+      setError("Please select a course.");
       return;
     }
 
@@ -106,13 +103,10 @@ export default function CounsellingPage() {
         email: form.email,
         phoneNumber: form.phone,
 
-        continentId: Number(
-          form.continentId
-        ),
+        visitPurpose: form.visitPurpose,
 
-        courseId: Number(
-          form.courseId
-        ),
+        continentId: Number(form.continentId),
+        courseId: Number(form.courseId),
 
         password: null,
         createdByEmail: null,
@@ -129,19 +123,16 @@ export default function CounsellingPage() {
         name: "",
         email: "",
         phone: "",
+        visitPurpose: "",
         continentId: "",
         courseId: "",
         agree: false,
       });
     } catch (err) {
-      console.error(
-        "Counselling Error:",
-        err
-      );
+      console.error("Counselling Error:", err);
 
       setError(
-        err.message ||
-          "Something went wrong. Please try again."
+        err.message || "Something went wrong. Please try again."
       );
     } finally {
       setLoading(false);
@@ -154,95 +145,24 @@ export default function CounsellingPage() {
         <div className={styles.leftContent}>
           <h1>
             Take The First Step To
-            <span>
-              STUDY ABROAD
-            </span>
+            <span>STUDY ABROAD</span>
           </h1>
 
           <div className={styles.features}>
-            <div className={styles.feature}>
-              <span
-                className={styles.check}
-              >
-                ✓
-              </span>
-
-              <span>
-                Visa preparation guidance
-              </span>
-            </div>
-
-            <div className={styles.feature}>
-              <span
-                className={styles.check}
-              >
-                ✓
-              </span>
-
-              <span>
-                Counselling on study options
-              </span>
-            </div>
-
-            <div className={styles.feature}>
-              <span
-                className={styles.check}
-              >
-                ✓
-              </span>
-
-              <span>
-                University application support
-              </span>
-            </div>
-
-            <div className={styles.feature}>
-              <span
-                className={styles.check}
-              >
-                ✓
-              </span>
-
-              <span>
-                Education finance information
-              </span>
-            </div>
-
-            <div className={styles.feature}>
-              <span
-                className={styles.check}
-              >
-                ✓
-              </span>
-
-              <span>
-                Scholarship search guidance
-              </span>
-            </div>
-
-            <div className={styles.feature}>
-              <span
-                className={styles.check}
-              >
-                ✓
-              </span>
-
-              <span>
-                Course and destination selection
-              </span>
-            </div>
-
-            <div className={styles.feature}>
-              <span
-                className={styles.check}
-              >
-                ✓
-              </span>
-
-              <span>
-                Pre-departure planning
-              </span>
-            </div>
+            {[
+              "Visa preparation guidance",
+              "Counselling on study options",
+              "University application support",
+              "Education finance information",
+              "Scholarship search guidance",
+              "Course and destination selection",
+              "Pre-departure planning",
+            ].map((feature) => (
+              <div className={styles.feature} key={feature}>
+                <span className={styles.check}>✓</span>
+                <span>{feature}</span>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -252,10 +172,8 @@ export default function CounsellingPage() {
           Start Your Study Abroad Journey
         </div>
 
-        <form
-          className={styles.form}
-          onSubmit={handleSubmit}
-        >
+        <form className={styles.form} onSubmit={handleSubmit}>
+          {/* NAME */}
           <input
             type="text"
             name="name"
@@ -265,6 +183,7 @@ export default function CounsellingPage() {
             required
           />
 
+          {/* EMAIL */}
           <input
             type="email"
             name="email"
@@ -274,6 +193,7 @@ export default function CounsellingPage() {
             required
           />
 
+          {/* PHONE */}
           <input
             type="tel"
             name="phone"
@@ -283,66 +203,67 @@ export default function CounsellingPage() {
             required
           />
 
-          {/* DYNAMIC CONTINENTS */}
+          {/* VISIT PURPOSE */}
+          <select
+            name="visitPurpose"
+            value={form.visitPurpose}
+            onChange={handleChange}
+            required
+          >
+            <option value="" disabled>
+              Select Visit Purpose*
+            </option>
+
+            <option value="Job">Job</option>
+            <option value="Nursing Job">Nursing Job</option>
+            <option value="Scholarship">Scholarship</option>
+            <option value="Other">Other</option>
+          </select>
+
+          {/* CONTINENT */}
           <select
             name="continentId"
             value={form.continentId}
             onChange={handleChange}
             required
           >
-            <option
-              value=""
-              disabled
-            >
+            <option value="" disabled>
               Select Continent*
             </option>
 
-            {continents.map(
-              (continent) => (
-                <option
-                  key={continent.id}
-                  value={continent.id}
-                >
-                  {continent.continentname}
-                </option>
-              )
-            )}
+            {continents.map((continent) => (
+              <option key={continent.id} value={continent.id}>
+                {continent.continentname}
+              </option>
+            ))}
           </select>
 
-          {/* DYNAMIC COURSES */}
+          {/* COURSE */}
           <select
             name="courseId"
             value={form.courseId}
             onChange={handleChange}
             required
           >
-            <option
-              value=""
-              disabled
-            >
+            <option value="" disabled>
               Select Course*
             </option>
 
-            {courses.map(
-              (course) => (
-                <option
-                  key={course.id}
-                  value={course.id}
-                >
-                  {course.courseName}
-                </option>
-              )
-            )}
+            {courses.map((course) => (
+              <option key={course.id} value={course.id}>
+                {course.courseName}
+              </option>
+            ))}
           </select>
 
-          <label
-            className={styles.terms}
-          >
+          {/* TERMS AND CONDITIONS */}
+          <label className={styles.terms}>
             <input
               type="checkbox"
               name="agree"
               checked={form.agree}
               onChange={handleChange}
+              required
             />
 
             <span>
@@ -357,21 +278,21 @@ export default function CounsellingPage() {
             </span>
           </label>
 
-          <button
-            type="submit"
-            disabled={loading}
-          >
-            {loading
-              ? "Submitting..."
-              : "Register for Seminar"}
+          {/* SUBMIT */}
+          <button type="submit" disabled={loading}>
+            {loading ? "Submitting..." : "Register for Seminar"}
           </button>
 
           {message && (
-            <p>{message}</p>
+            <p className={styles.successMessage}>
+              {message}
+            </p>
           )}
 
           {error && (
-            <p>{error}</p>
+            <p className={styles.errorMessage}>
+              {error}
+            </p>
           )}
         </form>
       </section>
