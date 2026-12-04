@@ -524,7 +524,7 @@ export default function ContactPage() {
           >
             {loading
               ? "Submitting..."
-              : "Request a Counselling Session"}
+              : "Register for Seminar"}
           </button>
 
 

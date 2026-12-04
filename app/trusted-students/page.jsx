@@ -57,7 +57,7 @@ export default function TrustedStudentsPage() {
       </section>
 
       <section className={styles.section}>
-        <h2>Start your study abroad journey today!</h2>
+        <h2>Seminar Registration</h2>
 
         <p>
           Studying abroad is a transformative experience and a life-changing

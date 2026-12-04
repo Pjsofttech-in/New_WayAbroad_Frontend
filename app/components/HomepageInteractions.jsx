@@ -257,7 +257,7 @@ export function HomepageConsultationForm() {
       </label>
 
       <button type="submit" disabled={loading}>
-        {loading ? "Submitting..." : "Request a Counselling Session"}
+        {loading ? "Submitting..." : "Register for Seminar"}
       </button>
 
       {sent && (

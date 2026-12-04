@@ -33,17 +33,20 @@ export default function LoginModal({
 
   /* ================= SIGNUP FORM STATE ================= */
 
-  const [signupForm, setSignupForm] = useState({
+  const initialSignupForm = {
     name: "",
     email: "",
     phone: "",
     password: "",
     continentId: "",
     courseId: "",
+    visitPurpose: "",
     agreeTerms: false,
     contactPermission: false,
     marketingPermission: false,
-  });
+  };
+
+  const [signupForm, setSignupForm] = useState(initialSignupForm);
 
   /* ================= DYNAMIC DATA ================= */
 
@@ -132,10 +135,7 @@ export default function LoginModal({
 
     setSignupForm((prev) => ({
       ...prev,
-      [name]:
-        type === "checkbox"
-          ? checked
-          : value,
+      [name]: type === "checkbox" ? checked : value,
     }));
   };
 
@@ -162,6 +162,7 @@ export default function LoginModal({
       const responseBody = response?.data ?? response;
       const result = responseBody?.data ?? responseBody;
       const user = result?.user ?? result;
+
       const token =
         result?.token ?? responseBody?.token ?? response?.token;
 
@@ -215,7 +216,11 @@ export default function LoginModal({
       setError(
         "Please agree to Wayabroad Terms and Privacy Policy."
       );
+      return;
+    }
 
+    if (!signupForm.visitPurpose.trim()) {
+      setError("Please select your visit purpose.");
       return;
     }
 
@@ -224,12 +229,16 @@ export default function LoginModal({
     try {
       await submitFormSubmission({
         formType: "SIGNUP",
-        name: signupForm.name,
-        email: signupForm.email,
-        phoneNumber: signupForm.phone,
+
+        name: signupForm.name.trim(),
+        email: signupForm.email.trim(),
+        phoneNumber: signupForm.phone.trim(),
 
         continentId: Number(signupForm.continentId),
         courseId: Number(signupForm.courseId),
+
+        // Required by backend
+        visitPurpose: signupForm.visitPurpose,
 
         password: signupForm.password,
 
@@ -245,22 +254,16 @@ export default function LoginModal({
 
       // Clear signup form
       setSignupForm({
-        name: "",
-        email: "",
-        phone: "",
-        password: "",
-        continentId: "",
-        courseId: "",
-        agreeTerms: false,
-        contactPermission: false,
-        marketingPermission: false,
+        ...initialSignupForm,
       });
 
     } catch (err) {
       console.error("Signup Error:", err);
 
       setError(
-        err.message ||
+        err?.response?.data?.message ||
+          err?.response?.data?.massage ||
+          err.message ||
           "Signup failed. Please try again."
       );
 
@@ -505,6 +508,35 @@ export default function LoginModal({
                 onChange={handleSignupChange}
                 required
               />
+
+              {/* VISIT PURPOSE */}
+
+              <select
+                name="visitPurpose"
+                value={signupForm.visitPurpose}
+                onChange={handleSignupChange}
+                required
+              >
+                <option value="" disabled>
+                  Select Visit Purpose*
+                </option>
+
+                <option value="Job">
+                  Job
+                </option>
+
+                <option value="Education">
+                  Education
+                </option>
+
+                <option value="Nursing Job">
+                  Nursing Job
+                </option>
+
+                <option value="Scholarship">
+                  Scholarship 
+                </option>
+              </select>
 
               {/* CONTINENT */}
 

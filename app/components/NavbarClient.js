@@ -417,7 +417,7 @@ export default function NavbarClient({
             className={styles.counselling}
             onClick={handleCounsellingClick}
           >
-            <span>Book Counselling</span>
+            <span>Seminar Registration</span>
           </Link>
         </nav>
 

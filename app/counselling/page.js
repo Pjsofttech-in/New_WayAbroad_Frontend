@@ -363,7 +363,7 @@ export default function CounsellingPage() {
           >
             {loading
               ? "Submitting..."
-              : "Request a Counselling Session"}
+              : "Register for Seminar"}
           </button>
 
           {message && (
