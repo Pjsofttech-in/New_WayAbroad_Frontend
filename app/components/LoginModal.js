@@ -569,7 +569,7 @@ export default function LoginModal({
                 onChange={handleSignupChange}
               >
                 <option value="">
-                  Select Course
+                  Select Education
                 </option>
 
                 {courses.map((course) => (

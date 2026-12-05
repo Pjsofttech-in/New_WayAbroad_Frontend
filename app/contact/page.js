@@ -475,7 +475,7 @@ export default function ContactPage() {
             onChange={handleChange}
           >
             <option value="">
-              Select Course
+              Select Education
             </option>
 
             {courses.map(

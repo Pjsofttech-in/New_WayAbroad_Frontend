@@ -179,3 +179,51 @@
     padding: 32px 24px 36px;
   }
 }
+
+
+.termsGroup {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 24px 0;
+}
+
+.termsGroup input {
+  width: 14px;
+  height: 14px;
+  margin-top: 4px;
+  flex-shrink: 0;
+  cursor: pointer;
+  accent-color: #1684d8;
+}
+
+.termsGroup label {
+  color: #777f89;
+  font-size: 14px;
+  line-height: 1.8;
+  cursor: pointer;
+}
+
+.termsGroup a {
+  color: #4568b2;
+  text-decoration: none;
+}
+
+.termsGroup a:hover {
+  text-decoration: underline;
+}
+
+.formGroup input,
+.formGroup select {
+  background: #ffffff;
+  color: #222222;
+}
+
+.formGroup input::placeholder {
+  color: #777777;
+}
+
+.formGroup select:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}

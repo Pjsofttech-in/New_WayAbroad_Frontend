@@ -296,7 +296,7 @@ export function HomepageConsultationForm() {
         disabled={dataLoading}
       >
         <option value="">
-          {dataLoading ? "Loading Courses..." : "Select Course"}
+          {dataLoading ? "Loading Education..." : "Select Education"}
         </option>
 
         {courses.map((course) => (

@@ -228,7 +228,7 @@ export default function CounsellingPage() {
             onChange={handleChange}
           >
             <option value="">
-              Select Course
+              Select Education
             </option>
 
             {courses.map((course) => (
