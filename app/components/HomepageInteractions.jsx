@@ -169,23 +169,8 @@ export function HomepageConsultationForm() {
   const handleSubmit = async (event) => {
     event.preventDefault();
 
-    if (!form.visitPurpose) {
-      setError("Please select your visit purpose.");
-      return;
-    }
-
     if (!form.agree) {
       setError("Please agree to the terms & privacy policy.");
-      return;
-    }
-
-    if (!form.continentId) {
-      setError("Please select a continent.");
-      return;
-    }
-
-    if (!form.courseId) {
-      setError("Please select a course.");
       return;
     }
 
@@ -201,10 +186,10 @@ export function HomepageConsultationForm() {
         email: form.email,
         phoneNumber: form.phone,
 
-        visitPurpose: form.visitPurpose,
+        visitPurpose: form.visitPurpose || null,
 
-        continentId: Number(form.continentId),
-        courseId: Number(form.courseId),
+        continentId: form.continentId ? Number(form.continentId) : null,
+        courseId: form.courseId ? Number(form.courseId) : null,
 
         password: null,
         createdByEmail: null,
@@ -274,16 +259,15 @@ export function HomepageConsultationForm() {
         name="visitPurpose"
         value={form.visitPurpose}
         onChange={handleChange}
-        required
       >
-        <option value="" disabled>
-          Select Visit Purpose*
+        <option value="">
+          Select Visit Purpose
         </option>
 
         <option value="Job">Job</option>
         <option value="Nursing Job">Nursing Job</option>
         <option value="Scholarship">Scholarship</option>
-        <option value="Other">Other</option>
+        <option value="Education">Education</option>
       </select>
 
       {/* CONTINENT */}
@@ -291,11 +275,10 @@ export function HomepageConsultationForm() {
         name="continentId"
         value={form.continentId}
         onChange={handleChange}
-        required
         disabled={dataLoading}
       >
-        <option value="" disabled>
-          {dataLoading ? "Loading Continents..." : "Select Continent*"}
+        <option value="">
+          {dataLoading ? "Loading Continents..." : "Select Continent"}
         </option>
 
         {continents.map((continent) => (
@@ -310,11 +293,10 @@ export function HomepageConsultationForm() {
         name="courseId"
         value={form.courseId}
         onChange={handleChange}
-        required
         disabled={dataLoading}
       >
-        <option value="" disabled>
-          {dataLoading ? "Loading Courses..." : "Select Course*"}
+        <option value="">
+          {dataLoading ? "Loading Courses..." : "Select Course"}
         </option>
 
         {courses.map((course) => (
@@ -347,7 +329,7 @@ export function HomepageConsultationForm() {
       {/* SUBMIT */}
       <button
         type="submit"
-        disabled={loading || dataLoading}
+        disabled={loading}
       >
         {loading ? "Submitting..." : "Register for Seminar"}
       </button>

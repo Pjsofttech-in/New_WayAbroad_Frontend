@@ -96,16 +96,6 @@ export default function ContactPage() {
       return;
     }
 
-    if (!form.continentId) {
-      alert("Please select a continent.");
-      return;
-    }
-
-    if (!form.courseId) {
-      alert("Please select a course.");
-      return;
-    }
-
     setLoading(true);
     setMessage("");
     setError("");
@@ -120,15 +110,15 @@ export default function ContactPage() {
 
         phoneNumber: form.phone,
 
-        visitPurpose: form.visitPurpose,
+        visitPurpose: form.visitPurpose || null,
 
-        continentId: Number(
-          form.continentId
-        ),
+        continentId: form.continentId
+          ? Number(form.continentId)
+          : null,
 
-        courseId: Number(
-          form.courseId
-        ),
+        courseId: form.courseId
+          ? Number(form.courseId)
+          : null,
 
         password: null,
 
@@ -432,10 +422,9 @@ export default function ContactPage() {
             name="visitPurpose"
             value={form.visitPurpose}
             onChange={handleChange}
-            required
           >
-            <option value="" disabled>
-              Select Visit Purpose*
+            <option value="">
+              Select Visit Purpose
             </option>
 
             <option value="Job">
@@ -450,8 +439,8 @@ export default function ContactPage() {
               Scholarship
             </option>
 
-            <option value="Other">
-              Other
+            <option value="Education">
+              Education
             </option>
           </select>
 
@@ -461,13 +450,9 @@ export default function ContactPage() {
             name="continentId"
             value={form.continentId}
             onChange={handleChange}
-            required
           >
-            <option
-              value=""
-              disabled
-            >
-              Select Continent*
+            <option value="">
+              Select Continent
             </option>
 
             {continents.map(
@@ -488,13 +473,9 @@ export default function ContactPage() {
             name="courseId"
             value={form.courseId}
             onChange={handleChange}
-            required
           >
-            <option
-              value=""
-              disabled
-            >
-              Select Course*
+            <option value="">
+              Select Course
             </option>
 
             {courses.map(

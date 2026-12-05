@@ -224,11 +224,6 @@ export default function LoginModal({
       return;
     }
 
-    if (!signupForm.visitPurpose.trim()) {
-      setError("Please select your visit purpose.");
-      return;
-    }
-
     setLoading(true);
 
     try {
@@ -239,11 +234,14 @@ export default function LoginModal({
         email: signupForm.email.trim(),
         phoneNumber: signupForm.phone.trim(),
 
-        continentId: Number(signupForm.continentId),
-        courseId: Number(signupForm.courseId),
+        continentId: signupForm.continentId
+          ? Number(signupForm.continentId)
+          : null,
+        courseId: signupForm.courseId
+          ? Number(signupForm.courseId)
+          : null,
 
-        // Required by backend
-        visitPurpose: signupForm.visitPurpose,
+        visitPurpose: signupForm.visitPurpose || null,
 
         password: signupForm.password,
 
@@ -520,10 +518,9 @@ export default function LoginModal({
                 name="visitPurpose"
                 value={signupForm.visitPurpose}
                 onChange={handleSignupChange}
-                required
               >
-                <option value="" disabled>
-                  Select Visit Purpose*
+                <option value="">
+                  Select Visit Purpose
                 </option>
 
                 <option value="Job">
@@ -538,8 +535,8 @@ export default function LoginModal({
                   Scholarship
                 </option>
 
-                <option value="Other">
-                  Other
+                <option value="Education">
+                  Education
                 </option>
               </select>
 
@@ -549,10 +546,9 @@ export default function LoginModal({
                 name="continentId"
                 value={signupForm.continentId}
                 onChange={handleSignupChange}
-                required
               >
-                <option value="" disabled>
-                  Select Continent*
+                <option value="">
+                  Select Continent
                 </option>
 
                 {continents.map((continent) => (
@@ -571,10 +567,9 @@ export default function LoginModal({
                 name="courseId"
                 value={signupForm.courseId}
                 onChange={handleSignupChange}
-                required
               >
-                <option value="" disabled>
-                  Select Course*
+                <option value="">
+                  Select Course
                 </option>
 
                 {courses.map((course) => (
