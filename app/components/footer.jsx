@@ -134,6 +134,10 @@ const footerData = [
         href: "/counselling",
       },
       {
+        name: "Seminar registration",
+        href: "/seminar-registration",
+      },
+      {
         name: "Partner inquiries",
         href: "/become-partner",
       },

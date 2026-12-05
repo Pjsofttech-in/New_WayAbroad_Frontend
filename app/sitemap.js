@@ -28,6 +28,7 @@ const publicRoutes = [
   "/counselling-office",
   "/become-partner",
   "/exam-registration",
+  "/seminar-registration",
   "/instant-offer",
   "/organization",
   "/student-visa",

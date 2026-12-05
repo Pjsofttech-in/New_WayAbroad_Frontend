@@ -413,7 +413,7 @@ export default function NavbarClient({
           </div>
 
           <Link
-            href="/#free-counselling"
+            href="/seminar-registration"
             className={styles.counselling}
             onClick={handleCounsellingClick}
           >
